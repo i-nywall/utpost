@@ -7,5 +7,3 @@ export const config = {
   port: Number(process.env.PORT ?? 4000),
   uploadDir: './uploads',
 }
-
-// process.env.MONGO_URL ?? 'mongodb://utpost:utpost@localhost:27017/utpost?authSource=admin',

@@ -55,6 +55,15 @@ const run = async () => {
       }
     })
 
+    const existingDocumentCount = await collection.countDocuments()
+
+    if (existingDocumentCount !== 0 && existingDocumentCount !== tours.length) {
+      throw new Error(
+        `Tour count mismatch: PostgreSQL has ${tours.length} tours, ` +
+          `but MongoDB has ${existingDocumentCount} documents before migration.`,
+      )
+    }
+
     const result = operations.length
       ? await collection.bulkWrite(operations, { ordered: true })
       : { upsertedCount: 0 }
