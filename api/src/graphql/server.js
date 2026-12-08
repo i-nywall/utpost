@@ -9,7 +9,7 @@ import { resolvers } from './resolvers.js'
 import { createLoaders } from './loaders.js'
 
 const userFrom = (request) => {
-  const header = request.headers.get('authcode package.jsonorization')
+  const header = request.headers.get('authorization')
   if (!header) return null
   try {
     return jwt.verify(header.replace('Bearer ', ''), config.jwtSecret)
