@@ -102,16 +102,47 @@ npm run format
 
 Migreringen läser turer och mätpunkter från Postgres och skriver ett MongoDB-dokument per tur. Postgres-data behålls för verifiering.
 
-Kör från repots rot i PowerShell:
+Kör lokalt från repots rot i PowerShell:
 
 ```powershell
 $env:MONGO_URL = 'mongodb://localhost:27017/utpost'
 npm run migrate:logs
 npm run migrate:logs
+```
 
-bash/mac export MONGO_URL=mongodb://localhost:27017/utpost
+På macOS/Linux:
+
+```sh
+export MONGO_URL=mongodb://localhost:27017/utpost
 npm run migrate:logs
 npm run migrate:logs
+```
+
+Med Docker Compose:
+
+```sh
+docker compose up --build -d postgres mongo api
+docker compose exec api npm run migrate:logs
+docker compose exec api npm run migrate:logs
+```
+
+Dokumenten fanns redan i MongoDB före den första körningen.
+
+Första körningen:
+
+```text
+Postgres: 200 turer, 5850 mätpunkter
+MongoDB: 0 nya dokument, 200 fanns redan
+Dokument i collectionen tours: 200
+```
+
+Andra körningen:
+
+```text
+Postgres: 200 turer, 5850 mätpunkter
+MongoDB: 0 nya dokument, 200 fanns redan
+Dokument i collectionen tours: 200
+```
 
 ## Struktur
 
@@ -180,6 +211,11 @@ Detta CI-flöde bygger och publicerar images, men distribuerar inte applikatione
 ## Mätningar
 
 ### N+1
-| Frågans namn | Före | Efter |
-| --- | ---- | ----- |
-| `query ToursWithUsers{tours {user{id}}}` | `[api] graphql ToursWithUsers: 51 databasfrågor` |   |
+
+| Frågans namn                             | Före                                             | Efter                                  |
+| ---------------------------------------- | ------------------------------------------------ | -------------------------------------- |
+| `query ToursWithUsers{tours {user{id}}}` | `[api] graphql ToursWithUsers: 51 databasfrågor` | `[api] graphql Turer: 2 databasfrågor` |
+
+Efter: DataLoader i `Tour.user` (#126). Mätt 2026-11-25 med `query Turer { tours { id title user { displayName } } }`.
+
+Bevisat av ett test: första testet i `api/src/graphql/server.test.js` kräver högst 2 databasfrågor. Med M4:s resolver tillbaka (en fråga per tur) blir det rött: `AssertionError: expected 51 to be less than or equal to 2`.

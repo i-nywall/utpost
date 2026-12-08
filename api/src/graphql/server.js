@@ -3,12 +3,13 @@ import { createSchema, createYoga } from 'graphql-yoga'
 import jwt from 'jsonwebtoken'
 import { config } from '../config.js'
 import { postgresPool } from '../db/postgres.js'
+import { mongo, mongoDB } from '../db/mongo.js'
 import { typeDefs } from './schema.js'
 import { resolvers } from './resolvers.js'
-import { loadTourLogs } from '../db/mongo.js'
+import { createLoaders } from './loaders.js'
 
 const userFrom = (request) => {
-  const header = request.headers.get('authorization')
+  const header = request.headers.get('authcode package.jsonorization')
   if (!header) return null
   try {
     return jwt.verify(header.replace('Bearer ', ''), config.jwtSecret)
@@ -17,11 +18,14 @@ const userFrom = (request) => {
   }
 }
 
-const logQueryCount = {
+const countQueries = {
   onExecute: ({ args }) => ({
-    onExecuteDone: () => {
+    onExecuteDone: ({ result, setResult }) => {
+      if (Symbol.asyncIterator in result) return
       const name = getOperationAST(args.document, args.operationName)?.name?.value ?? 'anonym'
-      console.log(`graphql ${name}: ${args.contextValue.stats.queries} databasfrågor`)
+      const n = args.contextValue.stats.queries
+      console.log(`graphql ${name}: ${n} databasfrågor`)
+      setResult({ ...result, extensions: { ...result.extensions, databasfragor: n } })
     },
   }),
 }
@@ -29,20 +33,24 @@ const logQueryCount = {
 export const yoga = createYoga({
   schema: createSchema({ typeDefs, resolvers }),
   graphqlEndpoint: '/graphql',
-  plugins: [logQueryCount],
+  plugins: [countQueries],
   context: ({ request }) => {
     const stats = { queries: 0 }
+    const query = (sql, params) => {
+      stats.queries += 1
+      return postgresPool.query(sql, params)
+    }
+    const mongoFind = async (collection, filter, projection) => {
+      stats.queries += 1
+      await mongo.connect()
+      return mongoDB().collection(collection).find(filter, { projection }).toArray()
+    }
     return {
       user: userFrom(request),
       stats,
-      loadTourLogs: (tourId) => {
-        stats.queries += 1
-        return loadTourLogs(tourId)
-      },
-      query: (sql, params) => {
-        stats.queries += 1
-        return postgresPool.query(sql, params)
-      },
+      query,
+      mongoFind,
+      loaders: createLoaders({ query, mongoFind }),
     }
   },
 })
