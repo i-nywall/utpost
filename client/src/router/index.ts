@@ -36,7 +36,7 @@ const router = createRouter({
     {
       path: '/profil',
       name: 'Profile',
-      redirect: { name: 'Guides' },
+      component: () => import('@/views/ProfileView.vue'),
     },
   ],
 })
