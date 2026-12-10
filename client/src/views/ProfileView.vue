@@ -4,7 +4,9 @@ import { useSessionStore } from '@/stores/session'
 import { useQuery } from '@urql/vue'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const session = useSessionStore()
 const { user } = storeToRefs(session)
 
@@ -26,6 +28,11 @@ const { data } = useQuery({ query: UserToursQuery })
 const userTours = computed(() => {
   return data.value?.tours.filter((tour) => tour.user.id == user.value?.id.toString())
 })
+
+function handleLogout() {
+  session.logout()
+  router.replace({ name: 'Login' })
+}
 </script>
 
 <template>
@@ -36,7 +43,7 @@ const userTours = computed(() => {
     <ul className="list">
       <li v-for="tour in userTours" :key="tour.id">{{ tour.title }}</li>
     </ul>
-    <button @click="session.logout">Logga ut</button>
+    <button @click="handleLogout">Logga ut</button>
   </div>
 </template>
 
