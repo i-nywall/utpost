@@ -58,12 +58,11 @@ npm run seed
 npm run dev
 ```
 
-`npm run dev` startar API:et, Vue-appen och React-appen:
+`npm run dev` startar API:et och Vue-appen:
 
 | Tjänst | URL                     | Status           |
 | ------ | ----------------------- | ---------------- |
-| Vue    | `http://localhost:3001` | Aktiv (portas)   |
-| React  | `http://localhost:3000` | Legacy, fasas ut |
+| Vue    | `http://localhost:3001` | Aktiv            |
 | API    | `http://localhost:4000` | Aktiv            |
 
 Postgres nås på `localhost:5433` och MongoDB på `localhost:27017`.
@@ -71,8 +70,6 @@ Postgres nås på `localhost:5433` och MongoDB på `localhost:27017`.
 > [!NOTE]
 > Seeding är inte deterministisk och det finns inget designerat testkonto just nu.
 
-> [!IMPORTANT]
-> React-versionen är read-only och accepterar inte ändringar. All ny utveckling sker i Vue-appen.
 
 ### Verifikation
 
@@ -96,7 +93,7 @@ npm run format
 ```
 
 > [!NOTE]
-> Pipelinen kontrollerar bara Vue-porten just nu. Ändringar i React-appen kommer nekas oavsett. Undvik att ändra API:et innan pipelinen kontrollerar det också.
+> Pipelinen kontrollerar bara Vue-porten just nu. Undvik att ändra API:et innan pipelinen kontrollerar det också.
 
 ### Migrering av turer och mätpunkter till MongoDB
 
@@ -149,7 +146,6 @@ Dokument i collectionen tours: 200
 | Katalog   | Stack                           | Status           |
 | --------- | ------------------------------- | ---------------- |
 | `api/`    | Express + Postgres (Drizzle)    | Aktiv            |
-| `web/`    | React + Vite                    | Legacy, fasas ut |
 | `client/` | Vue + Vite                      | Aktiv (portas)   |
 | `shared/` | Typ kontrakt för API och klient | Aktiv            |
 
