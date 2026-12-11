@@ -25,7 +25,8 @@ flowchart LR
 `checks`, `build` och `integration` körs parallellt, så integrationstesterna gör inte pipelinen märkbart längre. Det mesta av tiden i varje jobb är `npm ci` (ca 40–60 s).
 
 M6 npm ci mäts före och efter `web/` tas bort.
-Före 60s, i [workflow run för PR #157](https://github.com/i-nywall/utpost/actions/runs/48764694998/job/149913433890?pr=157)
+Före: 60s, i [workflow run för PR #157](https://github.com/i-nywall/utpost/actions/runs/48764694998/job/149913433890?pr=157)
+Efter: 59s, i [workflow run för PR #159](https://github.com/i-nywall/utpost/actions/runs/48769017995/job/149928041890?pr=159)
 
 ## Branch protection
 
