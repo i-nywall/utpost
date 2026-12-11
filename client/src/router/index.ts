@@ -27,7 +27,8 @@ const router = createRouter({
     {
       path: '/turer/:id',
       name: 'TourDetail',
-      redirect: '/',
+      props: true,
+      component: () => import('@/views/TourDetailView.vue'),
     },
     {
       path: '/login',
