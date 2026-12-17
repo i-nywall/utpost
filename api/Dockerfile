@@ -15,4 +15,4 @@ WORKDIR /app/api
 
 EXPOSE 4000
 
-CMD ["node", "src/index.js"]
+CMD ["node", "src/boot.js"]
