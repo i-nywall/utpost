@@ -11,7 +11,7 @@ Skuldtabellen ur `docs/debt.md`, med status i dag och var det syns.
 | #   | Skulden vi ärvde                                   | Status (betald, delvis, kvar) | Var det syns (fil eller PR)                            |
 | --- | -------------------------------------------------- | ----------------------------- | ------------------------------------------------------ |
 | 1   | Säkerhetsproblem i npm-paket                       | Delvis                        | `package.json`, kontroll med `npm audit`               |
-| 2   | Saknat script för Docker Compose                   | Delvis                        | `compose.yaml`, PR #92                                 |
+| 2   | Saknat script för Docker Compose                   | Betald                        | `compose.yaml`, PR #92                                 |
 | 3   | Saknade formateringsregler                         | Betald                        | `Prettier och linting` PR #34                          |
 | 4   | Saknat testkonto                                   | Kvar                          | `docs/debt.md` - testkonto saknas fortfarande          |
 | 5   | Saknat verktyg för databasinspektion               | Kvar                          | `docs/debt.md` - behöver fortfarande kontrolleras      |
@@ -21,7 +21,7 @@ Skuldtabellen ur `docs/debt.md`, med status i dag och var det syns.
 | 9   | Autentiseringstillståndet är inte reaktivt         | Kvar                          | `docs/debt.md` -                                       |
 | 10  | Saknad catch-all 404-hantering                     | Kvar                          | `api/src/` -                                           |
 | 11  | Bristande felhantering vid hämtning av turdetaljer | Kvar                          | `client/src/` -                                        |
-| 12  | Hårdkodad versionsnummer i App.jsx                 | Kvar                          | `App.jsx` -                                            |
+| 12  | Hårdkodat versionsnummer                           | Kvar                          | `App.jsx` -                                            |
 
 ## 2 Arkitekturen i dag
 
@@ -53,7 +53,7 @@ Vi valde DataLoader för att minska antalet databasfrågor. Alternativet var att
 
 <De viktigaste bristerna ur `docs/known-issues.md`, med länk. Sedan: vad ni vet nu som ni inte visste när ni valde, och vad ni hade gjort i stället.>
 
-Projektet saknar fortfarande deployment och ett testkonto. Det finns också kvar säkerhetsproblem i npm-paket och delar av API:et använder JavaScript. Teknisk skuld.
+De viktigaste kvarvarande problemen finns i [docs/debt.md](https://github.com/i-nywall/utpost/blob/main/docs/debt.md). Det handlar bland annat om säkerhetsbrister i npm-paket, avsaknad av deployment och att delar av API:et fortfarande använder JavaScript.
 
 Vi hade lagt mer tid på testning och säkerhet från början. Vi hade också valt en tydligare struktur för koden och planerat deployment tidigare.
 
