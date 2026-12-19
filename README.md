@@ -239,3 +239,11 @@ curl http://localhost:3001/api/health
 ```
 
 Förväntat SHA lokalt: `"sha":"dev"`.
+
+## Konfiguration och hemligheter (M6)
+
+API läser JWT-hemligheten från miljövariabeln `JWT_SECRET`. Lokalt används ett separat utvecklingsvärde om variabeln saknas.
+
+I Azure genereras JWT-hemligheten av `skapa-staging.sh` med `openssl rand` och lagras som en Azure Container Apps secret. Hemligheten skrivs aldrig till en fil eller committas till Git.
+
+`.env.example` dokumenterar miljövariablerna som används av applikationen. En eventuell lokal `.env`-fil ska inte committas och finns därför i `.gitignore`.
