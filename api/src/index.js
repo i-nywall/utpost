@@ -29,7 +29,7 @@ app.get('/api/health', async (req, res) => {
     await mongo.db().command({ ping: 1 })
   })
   const ok = postgres === 'ok' && mongodb === 'ok'
-  return res.status(ok ? 200 : 503).json({ ok, version: '1.4.2', postgres, mongodb })
+  res.status(ok ? 200 : 503).json({ ok, version: '1.4.2', sha: config.gitSha, postgres, mongodb })
 })
 
 app.use('/api/auth', authRouter)

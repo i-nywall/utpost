@@ -15,4 +15,8 @@ WORKDIR /app/api
 
 EXPOSE 4000
 
+ARG GIT_SHA=dev
+ENV GIT_SHA=$GIT_SHA
+
+
 CMD ["node", "src/boot.js"]
