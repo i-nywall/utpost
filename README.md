@@ -80,7 +80,6 @@ Vi har ett workflow som körs på alla pull requests till main, se [pipeline](./
 
 Verifiera att allt fungerar lokalt innan du pushar:
 
-
 ```bash
 npm run lint && \
 npm run typecheck && \
@@ -219,3 +218,32 @@ Detta CI-flöde bygger och publicerar images, men distribuerar inte applikatione
 Efter: DataLoader i `Tour.user` (#126). Mätt 2026-11-25 med `query Turer { tours { id title user { displayName } } }`.
 
 Bevisat av ett test: första testet i `api/src/graphql/server.test.js` kräver högst 2 databasfrågor. Med M4:s resolver tillbaka (en fråga per tur) blir det rött: `AssertionError: expected 51 to be less than or equal to 2`.
+
+### GIT_SHA och health check (M6)
+
+API-imagen får commitens SHA från GitHub Actions via build-argumentet `GIT_SHA`. Värdet sparas som en miljövariabel i imagen och läses av API:ets konfiguration.
+
+Health check finns på `/api/health` och returnerar bland annat:
+
+- `ok` – om API och databaser fungerar.
+- `postgres` – PostgreSQL-status.
+- `mongodb` – MongoDB-status.
+- `sha` – commitens SHA som användes när API-imagen byggdes.
+
+Lokalt används `dev` som standardvärde om `GIT_SHA` inte är satt. I CI byggs API-imagen med `${{ github.sha }}`, så health check kan visa vilken commit som imagen kommer från.
+
+Verifiera lokalt med:
+
+```bash
+curl http://localhost:3001/api/health
+```
+
+Förväntat SHA lokalt: `"sha":"dev"`.
+
+## Konfiguration och hemligheter (M6)
+
+API läser JWT-hemligheten från miljövariabeln `JWT_SECRET`. Lokalt används ett separat utvecklingsvärde om variabeln saknas.
+
+I Azure genereras JWT-hemligheten av `skapa-staging.sh` med `openssl rand` och lagras som en Azure Container Apps secret. Hemligheten skrivs aldrig till en fil eller committas till Git.
+
+`.env.example` dokumenterar miljövariablerna som används av applikationen. En eventuell lokal `.env`-fil ska inte committas och finns därför i `.gitignore`.
