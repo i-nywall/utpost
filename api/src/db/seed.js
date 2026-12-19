@@ -1,6 +1,3 @@
-import { postgresPool } from './postgres.js'
-import { createTables } from './migrate.js'
-
 const REGIONS = [
   'Jämtland',
   'Dalarna',
@@ -54,11 +51,9 @@ const bodyHtml = (title, region) =>
 <ul><li>Vindskydd vid halva sträckan</li><li>Ingen service utmed leden</li><li>Mobiltäckning delvis</li></ul>
 <p><em>Senast granskad av redaktionen.</em></p>`.trim()
 
-const run = async () => {
-  await createTables()
-  await postgresPool.query('truncate photos, tour_logs, tours, guides, users restart identity')
-
+export const seed = async (postgresPool) => {
   const userIds = []
+
   for (let i = 0; i < 12; i++) {
     const name = `${pick(FIRST)} ${pick(LAST)}`
     const email = `${name.toLowerCase().replace(' ', '.')}${i}@example.com`
@@ -138,10 +133,4 @@ const run = async () => {
   }
 
   console.log(`Seed klar: 12 användare, 40 guider, 200 turer, ${logCount} loggpunkter.`)
-  await postgresPool.end()
 }
-
-run().catch((err) => {
-  console.error(err)
-  process.exit(1)
-})
