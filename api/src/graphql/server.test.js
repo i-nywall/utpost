@@ -1,8 +1,11 @@
-import { describe, it, expect, afterAll } from 'vitest'
+import { describe, it, expect, afterAll, beforeAll } from 'vitest'
 import { yoga } from './server.js'
 import { postgresPool } from '../db/postgres.js'
 import { mongo } from '../db/mongo.js'
 import { sign } from '../lib/auth.js'
+import { createTables } from '../db/migrate.js'
+import { seed } from '../db/seed.js'
+import { migrateLogs } from '../db/migrate-logs.js'
 
 // Integrationstester (M5): hela kedjan fråga → schema → resolvers → databas, mot riktiga
 // Postgres och MongoDB. Ingen port behövs: yoga är en fetch-handler, så vi anropar den direkt
@@ -22,6 +25,19 @@ const graphql = async (query, { variables, token } = {}) => {
 afterAll(async () => {
   await postgresPool.end()
   await mongo.close()
+})
+
+beforeAll(async () => {
+  await createTables()
+
+  const result = await postgresPool.query('select count(*) from users')
+  const users = Number(result.rows[0].count)
+
+  if (users === 0) {
+    await seed(postgresPool)
+  }
+
+  await migrateLogs()
 })
 
 describe('GraphQL-API:et mot riktig databas', () => {
