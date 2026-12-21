@@ -1,6 +1,6 @@
 # Utpost: rapport
 
-Teamrepo: <https://github.com/i-nywall/utpost> · Skriven mot taggen `M12` · I teamet: Adrian
+Teamrepo: <https://github.com/i-nywall/utpost> · Skriven mot taggen `M12` · I teamet: Adrian, Begimai, Isak, Daniel
 
 ## 1 Utpost före och efter
 
@@ -85,6 +85,19 @@ Var och en skriver sitt eget stycke.
 - [PR #112 - Docker-image i CI](https://github.com/i-nywall/utpost/pull/112): Lade till byggning av Docker-image i CI-pipelinen.
 - [PR #126 - DataLoader](https://github.com/i-nywall/utpost/pull/126): Förbättrade API:ets prestanda och minskade antalet databasfrågor från 51 till 2.
 
-### <Namn>
+### Begimai
 
-- <länk till PR>: <en rad>
+### Begimai
+
+Jag har jobbat mest med att flytta klienten till Vue, koppla den till GraphQL och bygga upp testerna och CI-jobbet som kör dem mot riktiga databaser.
+
+- [PR #48 – Tours till Vue](https://github.com/i-nywall/utpost/pull/48): Portade turlistan från React till Vue.
+- [PR #127 – urql och GraphQL Codegen](https://github.com/i-nywall/utpost/pull/127): Satte upp urql och codegen i klienten, så att frågorna får typer.
+- [PR #130 – Två vyer via urql](https://github.com/i-nywall/utpost/pull/130): Flyttade två vyer från REST till GraphQL-frågor via urql.
+- [PR #143 – preferGetMethod: false och test för HomeView](https://github.com/i-nywall/utpost/pull/143): Rättade hur urql skickar frågor och la till ett test för startsidan.
+- [PR #133 – Integrationstester för API:et](https://github.com/i-nywall/utpost/pull/133): Tester som kör hela kedjan fråga → resolver → databas.
+- [PR #135 – Integrationsjobb i CI](https://github.com/i-nywall/utpost/pull/135): Jobbet `integration` som startar Postgres och MongoDB som services och kör testerna mot dem.
+- [PR #82 – XSS i body_html](https://github.com/i-nywall/utpost/pull/82): Sanerade `body_html` och la till ett regressionstest mot XSS.
+- [PR #131](https://github.com/i-nywall/utpost/pull/131) och [PR #132](https://github.com/i-nywall/utpost/pull/132): Flyttade testpaket till devDependencies och uppgraderade Vitest.
+- [PR #94 – README](https://github.com/i-nywall/utpost/pull/94): Beskrev två sätt att starta projektet.
+- [PR #15 – Skuldlistan](https://github.com/i-nywall/utpost/pull/15): Inventerade skulder i profilsidans frontend tillsammans med Isak.
