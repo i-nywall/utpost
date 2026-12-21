@@ -5,7 +5,7 @@
 
 ## Bakgrund
 
-Vi jämförde REST och GraphQL i den aktiva Vue-klienten på `http://localhost:3001`, med API:et på port 4000. React-klienten på port 3000 är en äldre version och används inte för den här mätningen.
+Vi jämförde REST och GraphQL i den aktiva Vue-klienten på `http://localhost:3001`, med API:et på port 4000.
 
 På startsidan görs följande anrop:
 
