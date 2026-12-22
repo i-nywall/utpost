@@ -60,16 +60,15 @@ npm run dev
 
 `npm run dev` startar API:et och Vue-appen:
 
-| Tjänst | URL                     | Status           |
-| ------ | ----------------------- | ---------------- |
-| Vue    | `http://localhost:3001` | Aktiv            |
-| API    | `http://localhost:4000` | Aktiv            |
+| Tjänst | URL                     | Status |
+| ------ | ----------------------- | ------ |
+| Vue    | `http://localhost:3001` | Aktiv  |
+| API    | `http://localhost:4000` | Aktiv  |
 
 Postgres nås på `localhost:5433` och MongoDB på `localhost:27017`.
 
 > [!NOTE]
 > Seeding är inte deterministisk och det finns inget designerat testkonto just nu.
-
 
 ### Verifikation
 
@@ -142,11 +141,11 @@ Dokument i collectionen tours: 200
 
 ## Struktur
 
-| Katalog   | Stack                           | Status           |
-| --------- | ------------------------------- | ---------------- |
-| `api/`    | Express + Postgres (Drizzle)    | Aktiv            |
-| `client/` | Vue + Vite                      | Aktiv (portas)   |
-| `shared/` | Typ kontrakt för API och klient | Aktiv            |
+| Katalog   | Stack                           | Status         |
+| --------- | ------------------------------- | -------------- |
+| `api/`    | Express + Postgres (Drizzle)    | Aktiv          |
+| `client/` | Vue + Vite                      | Aktiv (portas) |
+| `shared/` | Typ kontrakt för API och klient | Aktiv          |
 
 ## Deploy
 
@@ -243,3 +242,27 @@ API läser JWT-hemligheten från miljövariabeln `JWT_SECRET`. Lokalt används e
 I Azure genereras JWT-hemligheten av `skapa-staging.sh` med `openssl rand` och lagras som en Azure Container Apps secret. Hemligheten skrivs aldrig till en fil eller committas till Git.
 
 `.env.example` dokumenterar miljövariablerna som används av applikationen. En eventuell lokal `.env`-fil ska inte committas och finns därför i `.gitignore`.
+
+### Azure staging
+
+Public staging environment:
+
+https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io
+
+API health endpoint:
+
+https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io/api/health
+
+The application starts and seeds the database successfully:
+
+```text
+boot: väntar på Postgres (1/30): connect ECONNREFUSED 127.0.0.1:5432
+boot: tom databas – seedar
+Seed klar: 12 användare, 40 guider, 200 turer, 5759 loggpunkter.
+Postgres: 200 turer, 5759 mätpunkter
+MongoDB: 200 nya dokument, 0 fanns redan
+Dokument i collectionen tours: 200
+Mätpunkter i MongoDB: 5759
+Migration verification passed.
+Server running on port 4000
+```
