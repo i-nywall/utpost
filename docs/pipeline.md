@@ -35,3 +35,30 @@ Efter: 59s, i [workflow run för PR #159](https://github.com/i-nywall/utpost/act
 ## Vanliga fel
 
 - **integration rött men testerna gröna lokalt:** databasen i jobbet är tom tills `npm run seed` körts, och `Tour.logs` läser Mongo – `npm run migrate:logs` måste också ha körts. Portarna är `5432`/`27017` på `localhost` i jobbet, inte `5433` som i compose. Variabeln heter `POSTGRES_URL` (som i `api/src/config.js`), inte `DATABASE_URL`.
+
+## M6 – Azure staging
+
+Vid push till `main` deployas API och Client till Azure Container Apps.
+
+Deploy-jobbet:
+
+- Kräver att Image och Integration lyckas.
+- Använder GitHub Environment `azure-staging`.
+- Loggar in med OIDC, utan GitHub Secrets.
+- Uppdaterar images med aktuell commit-SHA.
+- Kontrollerar `/api/health` och testar `/graphql`.
+
+Miljön `azure-staging` innehåller sex variabler:
+`AZURE_APP`, `AZURE_CLIENT_ID`, `AZURE_RG`,
+`AZURE_SUBSCRIPTION_ID`, `AZURE_TENANT_ID` och `AZURE_URL`.
+
+Staging:
+https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io/
+
+## Deploymentbevis
+
+- GitHub Actions: [Länk till lyckad deployment](<>)
+- Deploy-tid: [T.ex. 1 min 20 s]
+- Azure revision: [REVISIONENS_NAMN]
+- Health SHA: [COMMIT_SHA]
+- GraphQL smoke test: Passed
