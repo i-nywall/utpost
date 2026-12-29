@@ -11,6 +11,8 @@ flowchart LR
   I --> S
   S -->|Yes| M[merge]
   S -->|No| F[fix, push again]
+  M --> IM[Image<br/>api + client till GHCR - 39s]
+  IM --> D[Deploy<br/>Azure staging · health · GraphQL - 1m 33s]
 ```
 
 ## Vad som körs, och varför
@@ -57,8 +59,10 @@ https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io/
 
 ## Deploymentbevis
 
-- GitHub Actions: [Länk till lyckad deployment](<>)
-- Deploy-tid: [T.ex. 1 min 20 s]
-- Azure revision: [REVISIONENS_NAMN]
-- Health SHA: [COMMIT_SHA]
+Första automatiska deployen, 2026-12-29:
+
+- GitHub Actions: [workflow run #241](https://github.com/i-nywall/utpost/actions/runs/52485587231)
+- Deploy-tid: 1 min 33 s (hela pipelinen 4 min 29 s)
+- Azure revision: `utpost-staging--sha-a1043d6`
+- Health SHA: `a1043d6fc36509c68d8bbebad7854d14794fd91b`
 - GraphQL smoke test: Passed
