@@ -37,7 +37,7 @@ Vi valde Azure Container Apps eftersom det passar projektets arkitektur och kurs
 
 ## Staging och produktion är inte samma sak
 
-I staging körs PostgreSQL och MongoDB som containrar tillsammans med applikationen. Databaserna saknar persistent lagring, så data kan försvinna vid omstart.
+I staging körs PostgreSQL och MongoDB som containrar tillsammans med applikationen. Databaserna saknar persistent lagring, så data försvinner vid omstart, vid ny deploy och när appen skalar ner till noll.
 
 När databasen är tom skapar API:t tabeller och testdata. Vid senaste uppstarten skapades 12 användare, 40 guider och 200 turer.
 
@@ -58,7 +58,7 @@ Applikationens kod och Docker-images kan i huvudsak återanvändas.
 
 ## Konsekvenser
 
-Azure sköter infrastrukturen
+Azure sköter infrastrukturen, men teamet ansvarar själv för databaserna i staging.
 
 Med `minReplicas: 0` kan applikationen skalas ner till noll. Det minskar resursförbrukningen, men kan ge längre starttid vid första besöket.
 
