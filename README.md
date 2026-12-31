@@ -253,6 +253,16 @@ API health endpoint:
 
 https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io/api/health
 
+```json
+{
+  "ok": true,
+  "version": "1.4.2",
+  "sha": "faa8b2769e931c2a244a1957d13d5d337051d385",
+  "postgres": "ok",
+  "mongodb": "ok"
+}
+```
+
 The application starts and seeds the database successfully:
 
 ```text

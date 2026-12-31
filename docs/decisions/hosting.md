@@ -20,6 +20,8 @@ Vi valde Azure Container Apps eftersom vi kan använda våra befintliga Docker-i
 | Images       | GitHub Container Registry | SaaS              | GitHub sköter registry, teamet publicerar images.          | Publika images.                                |
 | Deploy       | GitHub Actions            | SaaS              | GitHub kör workflow och Azure tar emot deployment.         | Enligt GitHubs användningsgränser.             |
 
+**Kostnadsuppföljning:** Kostnadsanalys var inte tillgänglig för den aktuella Azure-prenumerationens faktureringstyp. Därför kunde den faktiska kostnaden inte verifieras i Azure Portal.
+
 Staging körs i **Sweden Central** med fyra containrar: `client`, `api`, `postgres` och `mongo`.
 
 Konfigurationen har `minReplicas: 0` och `maxReplicas: 1`. Applikationen har en publik URL.
