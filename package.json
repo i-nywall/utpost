@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "concurrently -n api,client -c blue,red \"npm run dev --workspace=api\" \"npm run dev --workspace=client\"",
     "dev:api": "npm run dev --workspace=api",
-    "dev:cli": "npm run dev --workspace=api",
+    "dev:client": "npm run dev --workspace=client",
     "seed": "npm run seed --workspace=api",
     "mongo:smoke": "npm run mongo:smoke --workspace=api",
     "typecheck": "npm run codegen --workspace=client && npm run typecheck --workspace=api && npm run typecheck --workspace=client",

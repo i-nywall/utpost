@@ -16,7 +16,7 @@ Skuldtabellen ur `docs/debt.md`, med status i dag och var det syns.
 | 4   | Saknat testkonto                                   | Kvar                          | `docs/debt.md` - testkonto saknas fortfarande          |
 | 5   | Saknat verktyg för databasinspektion               | Kvar                          | `docs/debt.md` - behöver fortfarande kontrolleras      |
 | 6   | Felaktigt startkommando i README                   | Betald                        | `README.md` - använder `npm run dev`                   |
-| 7   | Saknad driftsättningsprocess                       | Kvar                          | `README.md` -                                          |
+| 7   | Saknad driftsättningsprocess                       | Betald                        | `README.md` I molnet, PR #166 och #167                 |
 | 8   | JavaScript används i stället för TypeScript        | Delvis                        | `api/src/` - API-koden använder fortfarande JavaScript |
 | 9   | Autentiseringstillståndet är inte reaktivt         | Kvar                          | `docs/debt.md` -                                       |
 | 10  | Saknad catch-all 404-hantering                     | Kvar                          | `api/src/` -                                           |
@@ -31,7 +31,7 @@ Skuldtabellen ur `docs/debt.md`, med status i dag och var det syns.
 
 <Fem till åtta meningar: vad delarna är, hur en förfrågan går genom systemet, var datan ligger och vad pipelinen gör.>
 
-Utpost har en Vue-klient, ett API och två databaser. Vue skickar förfrågningar till API:et, som använder REST och GraphQL. API:et hämtar och sparar information i databaserna. PostgreSQL lagrar användare, guider och bilder. MongoDB lagrar turer och mätpunkter. DataLoader gör att API:et behöver färre databasfrågor. GitHub Actions testar projektet och bygger Docker-images. Images skickas till GHCR när vi pushar ändringar till main, men appen deployas inte automatiskt.
+Utpost har en Vue-klient, ett API och två databaser. Vue skickar förfrågningar till API:et, som använder REST och GraphQL. API:et hämtar och sparar information i databaserna. PostgreSQL lagrar användare, guider och bilder. MongoDB lagrar turer och mätpunkter. DataLoader gör att API:et behöver färre databasfrågor. GitHub Actions testar projektet och bygger Docker-images. När vi pushar till main skickas images till GHCR och appen deployas automatiskt till staging i Azure Container Apps.
 
 ## 3 Tre beslut vi står för
 
@@ -53,7 +53,7 @@ Vi valde DataLoader för att minska antalet databasfrågor. Alternativet var att
 
 <De viktigaste bristerna ur `docs/known-issues.md`, med länk. Sedan: vad ni vet nu som ni inte visste när ni valde, och vad ni hade gjort i stället.>
 
-De viktigaste kvarvarande problemen finns i [docs/debt.md](https://github.com/i-nywall/utpost/blob/main/docs/debt.md). Det handlar bland annat om säkerhetsbrister i npm-paket, avsaknad av deployment och att delar av API:et fortfarande använder JavaScript.
+De viktigaste kvarvarande problemen finns i [docs/debt.md](https://github.com/i-nywall/utpost/blob/main/docs/debt.md). Det handlar bland annat om säkerhetsbrister i npm-paket, att databaserna i staging saknar persistent lagring och att delar av API:et fortfarande använder JavaScript.
 
 Vi hade lagt mer tid på testning och säkerhet från början. Vi hade också valt en tydligare struktur för koden och planerat deployment tidigare.
 
@@ -84,8 +84,6 @@ Var och en skriver sitt eget stycke.
 - [PR #111 - Multi-stage Docker och Nginx](https://github.com/i-nywall/utpost/pull/111): Förbättrade Docker-bygget och konfigurerade Nginx.
 - [PR #112 - Docker-image i CI](https://github.com/i-nywall/utpost/pull/112): Lade till byggning av Docker-image i CI-pipelinen.
 - [PR #126 - DataLoader](https://github.com/i-nywall/utpost/pull/126): Förbättrade API:ets prestanda och minskade antalet databasfrågor från 51 till 2.
-
-### Begimai
 
 ### Begimai
 

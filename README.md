@@ -149,7 +149,7 @@ Dokument i collectionen tours: 200
 
 ## Deploy
 
-Vi har just nu inget deployat och inget flöde för att distribuera appen.
+Varje push till `main` deployas automatiskt till staging i Azure Container Apps, efter att testerna är gröna och images är byggda. Se [I molnet](#i-molnet-m6), [pipeline](./docs/pipeline.md) och [hostingvalet](./docs/decisions/hosting.md).
 
 ## Branchstrategi
 
@@ -200,7 +200,7 @@ Image-namn:
 - `ghcr.io/<owner>/<repo>-api:<tag>`
 - `ghcr.io/<owner>/<repo>-client:<tag>`
 
-Detta CI-flöde bygger och publicerar images, men distribuerar inte applikationen till någon server.
+Jobbet `Deploy → Azure staging` använder sedan taggen `sha-<commit>` för att uppdatera staging.
 
 ## Mätningar
 
@@ -243,17 +243,54 @@ I Azure genereras JWT-hemligheten av `skapa-staging.sh` med `openssl rand` och l
 
 `.env.example` dokumenterar miljövariablerna som används av applikationen. En eventuell lokal `.env`-fil ska inte committas och finns därför i `.gitignore`.
 
-### Azure staging
+### Adressen till API:et
 
-Public staging environment:
+Nginx i klienten får API:ets adress från miljövariabeln `API_UPSTREAM`. I Docker Compose visar `docker compose exec client cat /etc/nginx/conf.d/default.conf`:
 
-https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io
+```text
+proxy_pass http://api:4000;
+```
 
-API health endpoint:
+| Miljö          | `API_UPSTREAM`   | Varför                                       |
+| -------------- | ---------------- | -------------------------------------------- |
+| Docker Compose | `api:4000`       | Containrarna når varandra via tjänstens namn |
+| Azure          | `localhost:4000` | Alla containrar körs i samma replika         |
 
-https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io/api/health
+### Den gamla hemligheten
 
-The application starts and seeds the database successfully:
+`git log --oneline -S '<det gamla värdet>'` visar två commits, en där värdet kom in och en där det togs bort:
+
+```text
+9e80bfa M6 - Steg 2 · Hemligheten ur koden – och roterad (#164)
+286a4ce Initial commit
+```
+
+Det gamla värdet används inte längre någonstans.
+
+## I molnet (M6)
+
+Staging körs i Azure Container Apps:
+
+- Appen: https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io
+- Health check: https://utpost-staging.icydesert-72c6ccbc.swedencentral.azurecontainerapps.io/api/health
+
+Appen skalar ner till noll när ingen använder den. Första anropet kan därför ge `502` i ungefär en halv minut medan API:et och databaserna startar.
+
+Svaret från `/api/health` 2026-12-29:
+
+```json
+{
+  "ok": true,
+  "version": "1.4.2",
+  "sha": "faa8b2769e931c2a244a1957d13d5d337051d385",
+  "postgres": "ok",
+  "mongodb": "ok"
+}
+```
+
+`sha` var samma som `git rev-parse origin/main` vid mätningen (#168).
+
+När databasen är tom fyller API:et den vid start. Ur API-loggen:
 
 ```text
 boot: väntar på Postgres (1/30): connect ECONNREFUSED 127.0.0.1:5432

@@ -20,6 +20,8 @@ Vi valde Azure Container Apps eftersom vi kan använda våra befintliga Docker-i
 | Images       | GitHub Container Registry | SaaS              | GitHub sköter registry, teamet publicerar images.          | Publika images.                                |
 | Deploy       | GitHub Actions            | SaaS              | GitHub kör workflow och Azure tar emot deployment.         | Enligt GitHubs användningsgränser.             |
 
+**Kostnadsuppföljning:** Kostnadsanalys var inte tillgänglig för den aktuella Azure-prenumerationens faktureringstyp. Därför kunde den faktiska kostnaden inte verifieras i Azure Portal.
+
 Staging körs i **Sweden Central** med fyra containrar: `client`, `api`, `postgres` och `mongo`.
 
 Konfigurationen har `minReplicas: 0` och `maxReplicas: 1`. Applikationen har en publik URL.
@@ -39,7 +41,7 @@ Vi valde Azure Container Apps eftersom det passar projektets arkitektur och kurs
 
 I staging körs PostgreSQL och MongoDB som containrar tillsammans med applikationen. Databaserna saknar persistent lagring, så data försvinner vid omstart, vid ny deploy och när appen skalar ner till noll.
 
-När databasen är tom skapar API:t tabeller och testdata. Vid senaste uppstarten skapades 12 användare, 40 guider och 200 turer.
+När databasen är tom skapar API:t tabeller och testdata. Vid senaste uppstarten skapades 12 användare, 40 guider och 200 turer. Det görs i `api/src/boot.js`, som kontrollerar om det finns några användare. Därför behöver koden inte läsa `SEED_ON_START`, och befintlig data skrivs aldrig över.
 
 I produktion skulle vi använda separata databastjänster, säkerhetskopior och persistent lagring för att skydda data.
 
